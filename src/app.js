@@ -85,27 +85,24 @@
     });
     return { columns: columns, rows: rows };
   }
+  // Generic placeholder data shown only when the page is opened directly (outside Tableau).
+  // Deliberately meaningless — no real field names, values, or anything identifying.
   function sampleModel() {
     var columns = [
-      { field: 'Specialist', type: 'string' }, { field: 'Agency', type: 'string' }, { field: 'Advertiser Group', type: 'string' },
-      { field: 'Campaign Name', type: 'string' }, { field: 'Country', type: 'string' }, { field: 'Year', type: 'string' }, { field: 'Month', type: 'string' },
-      { field: 'Total Price', type: 'number' }
+      { field: 'Field 1', type: 'string' }, { field: 'Field 2', type: 'string' },
+      { field: 'Field 3', type: 'string' }, { field: 'Field 4', type: 'string' },
+      { field: 'Field 5', type: 'number' }
     ];
-    var S = [
-      ['Team North', 'Media Agency A', 'Acme Retail', 'Acme Spring Brand Push', 'UK', '2024', 'January', 12000],
-      ['Team South', 'Media Agency B', 'Globex', 'Globex Q3 Network Deal', 'NL', '2025', 'July', 8500],
-      ['Trading Desk', 'Media Agency A', 'Globex', 'Globex Always-On W2-3', 'UK', '2026', 'January', 4500],
-      ['Direct', 'Direct', 'Initech', 'Initech Full-Year Panel', 'SE', '2023', 'February', 3000],
-      ['Team North', 'Media Agency C', 'Umbrella Foods', 'Umbrella Winter Loop', 'DK', '2024', 'December', 21000],
-      ['Direct', 'Direct', 'Soylent Corp', 'Soylent 2023 Programme', 'SE', '2023', 'January', 6000],
-      ['Team South', 'Media Agency C', 'Hooli', 'Hooli City Centre Takeover', 'DK', '2024', 'July', 9000],
-      ['Direct', 'Trading Desk', 'Stark Industries', 'Stark Loop Burst', 'DK', '2025', 'June', 11000],
-      ['Team North', 'Media Agency D', 'Wayne Enterprises', 'Wayne EV Launch', 'UK', '2026', 'March', 63000],
-      ['Team South', 'Media Agency B', 'Wonka Co', 'Wonka Fusion National', 'SE', '2026', 'February', 110000],
-      ['Team North', 'Media Agency E', 'Cyberdyne', 'Cyberdyne Christmas Loop', 'DE', '2025', 'November', 49000],
-      ['Team South', 'Media Agency D', 'Acme Retail', 'Acme Winter Sale Network', 'NL', '2025', 'January', 27000]
-    ];
-    var rows = S.map(function (r) { var o = {}; columns.forEach(function (c, i) { o[c.field] = r[i]; }); return o; });
+    var rows = [];
+    for (var i = 1; i <= 12; i++) {
+      rows.push({
+        'Field 1': 'Test ' + ((i % 3) + 1),
+        'Field 2': 'Test ' + ((i % 2) + 1),
+        'Field 3': 'Test ' + ((i % 4) + 1),
+        'Field 4': 'Test ' + ((i % 5) + 1),
+        'Field 5': i * 1000
+      });
+    }
     return { columns: columns, rows: rows };
   }
 

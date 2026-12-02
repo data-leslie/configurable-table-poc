@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest manifest-version="0.1" xmlns="http://www.tableau.com/xml/extension_manifest">
-  <worksheet-extension id="com.oceanoutdoor.configurable-table-poc" extension-version="0.2.0">
+  <worksheet-extension id="com.private.configurable-table" extension-version="0.2.0">
     <default-locale>en_US</default-locale>
     <name resource-id="name" />
     <description>Configurable Table — network-enabled viz extension (reads this worksheet's fields).</description>
-    <author name="Ocean Outdoor" email="noreply@oceanoutdoor.com" organization="Ocean Outdoor" website="https://www.oceanoutdoor.com" />
+    <author name="Private" email="noreply@example.com" organization="Private" website="https://example.com" />
     <min-api-version>1.12</min-api-version>
     <source-location>
       <url>https://data-leslie.github.io/configurable-table-poc/index.html</url>
