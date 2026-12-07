@@ -567,11 +567,17 @@
       return reader.getAllPagesAsync().then(function (dt) { try { reader.releaseAsync(); } catch (e) {} return fromDataTable(dt); });
     });
   }
+  // Blank the page when opened outside Tableau. Append #preview to the URL to see sample data (dev only).
+  function showBlank() { root.textContent = ''; }
+  function previewRequested() { try { return /(^|[#&])preview\b/.test(location.hash || ''); } catch (e) { return false; } }
+  function standalone() { if (previewRequested()) { build(sampleModel()); } else { showBlank(); } }
+
   function boot() {
-    if (!window.agGrid) { root.textContent = 'Grid library failed to load.'; return; }
+    if (!window.agGrid) { showBlank(); return; }
+    var framed = (window.self !== window.top);
     var inTableau = !!(window.tableau && tableau.extensions && tableau.extensions.initializeAsync);
-    // Outside Tableau (raw page preview) show fictional sample data.
-    if (!inTableau) { build(sampleModel()); return; }
+    // Opened directly in a browser (not embedded in Tableau): show nothing.
+    if (!framed || !inTableau) { standalone(); return; }
     tableau.extensions.initializeAsync().then(function () {
       var ws = tableau.extensions.worksheetContent && tableau.extensions.worksheetContent.worksheet;
       if (!ws || !ws.getSummaryDataReaderAsync) { renderError('Add this extension to a worksheet that has fields on it.'); return; }
@@ -582,11 +588,9 @@
         // In Tableau: DON'T show fake data — show a friendly request-access message.
         renderError('You don’t currently have permission to view this table. Please request access to this dashboard and its data source from your Tableau administrator, then reload.');
       });
-    }).catch(function (err) {
-      var msg = (err && err.message) || String(err);
-      // Opened directly in a browser (no Tableau host iframe): show a fictional-data preview.
-      if (window.self === window.top || /iframe|desktop|popup/i.test(msg)) { build(sampleModel()); return; }
-      renderError('Extension failed to initialize: ' + msg);
+    }).catch(function () {
+      // Not a real Tableau host (e.g. framed elsewhere): show nothing.
+      standalone();
     });
   }
   boot();
